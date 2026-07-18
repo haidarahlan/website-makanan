@@ -22,11 +22,23 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    protected $fillable = [
+    'name', 'email', 'password', 'role', 'address', 'phone'
+    ];
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
     }
 }
