@@ -17,7 +17,9 @@ use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\AboutController;
 
 // ── Redirect root ──────────────────────────────────────
-Route::get('/', fn() => redirect('/login'));
+Route::get('/', function() {
+    return redirect('/login');
+});
 
 // ── Auth ───────────────────────────────────────────────
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
